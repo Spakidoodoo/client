@@ -13,22 +13,59 @@ type Pages = {
   "/": {
     params: {};
   };
-  "/test": {
+  "/discover": {
+    params: {};
+  };
+  "/artist/:id": {
+    params: {
+      "id": string;
+    };
+  };
+  "/auth/login": {
+    params: {};
+  };
+  "/auth/register": {
+    params: {};
+  };
+  "/upload": {
+    params: {};
+  };
+  "/analytics": {
     params: {};
   };
 };
 
 type RouteFiles = {
-  "root.tsx": {
+  "root.jsx": {
     id: "root";
-    page: "/" | "/test";
+    page: "/" | "/discover" | "/artist/:id" | "/auth/login" | "/auth/register" | "/upload" | "/analytics";
   };
-  "routes/home.tsx": {
+  "routes/home.jsx": {
     id: "routes/home";
     page: "/";
   };
-  "routes/test.jsx": {
-    id: "routes/test";
-    page: "/test";
+  "routes/discover.jsx": {
+    id: "routes/discover";
+    page: "/discover";
+  };
+  "routes/artist.jsx": {
+    id: "routes/artist";
+    page: "/artist/:id";
+  };
+  "routes/_auth/login.jsx": {
+    id: "routes/_auth/login";
+    page: "/auth/login";
+  };
+  "routes/_auth/register.jsx": {
+    id: "routes/_auth/register";
+    page: "/auth/register";
+  };
+  "routes/_artist/upload.jsx": {
+    id: "routes/_artist/upload";
+    page: "/upload";
+  };
+  "routes/_artist/analytics.jsx": {
+    id: "routes/_artist/analytics";
+    page: "/analytics";
   };
 };

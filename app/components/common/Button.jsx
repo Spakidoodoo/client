@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 
-const Button = forwardRef(({ 
+export const Button = forwardRef(({ 
   children, 
   variant = 'primary', 
   size = 'md', 

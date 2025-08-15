@@ -22,7 +22,9 @@ export const useAuthStore = create()(
           set({ isLoading: true, error: null });
           try {
             const response = await axiosInstance.post(ENDPOINTS.AUTH.LOGIN, credentials);
-            const { user, accessToken, refreshToken } = response.data;
+            const { user, tokens: {accessToken, refreshToken} } = response.data;
+
+            console.log("tokens", accessToken, refreshToken);
 
             // Store tokens
             if (typeof window !== 'undefined') {

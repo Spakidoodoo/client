@@ -1,15 +1,22 @@
 // src/components/layout/AppLayout.jsx
 import { useState, useEffect } from 'react';
-import { Outlet } from 'react-router-dom';
-import Sidebar from './SideBar.jsx';
+import { Navigate, Outlet } from 'react-router-dom';
+import Sidebar from './Sidebar.jsx';
 import TopBar from './TopBar.jsx';
 import Player from '../player/Player.jsx';
 import { usePlayerStore, selectCurrentTrack } from '../../store/playerStore.js';
+import { useAuthStore } from '../../store/authStore.js';
 
 const AppLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const currentTrack = usePlayerStore(selectCurrentTrack);
+
+  // const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+  
+  // if (!isAuthenticated) {
+  //   return <Navigate to="/auth/login" replace />;
+  // }
 
   // Handle responsive sidebar
   useEffect(() => {
@@ -18,6 +25,8 @@ const AppLayout = () => {
         setSidebarOpen(false); // Close mobile sidebar on desktop
       }
     };
+
+    
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);

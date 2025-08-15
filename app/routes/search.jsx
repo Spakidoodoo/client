@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, Filter, Music, User, Disc } from 'lucide-react';
 import { useSearch } from '../hooks/api/useSearch.js';
-import { TrackCard, LoadingSkeleton } from '../components/common/CommonComponents.jsx';
+import  LoadingSkeleton  from '../components/common/LoadingSkeleton.jsx';
+import  TrackCard  from '../components/common/TrackCard.jsx';
 import { usePlayerStore } from '../store/playerStore.js';
 
 const SearchPage = () => {
@@ -297,5 +298,3 @@ const SearchPage = () => {
 };
 
 export default SearchPage;
-
-e

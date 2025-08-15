@@ -1,6 +1,6 @@
 const LoadingSkeleton = () => {
   return (
-    <div className="space-y-8 animate-pulse">
+    <div role="status" aria-live="polite" aria-label="Loading content..." className="space-y-8 animate-pulse">
       {/* Section Header Skeleton */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">

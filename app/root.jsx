@@ -1,15 +1,17 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
-import { useEffect } from 'react';
+// src/root.jsx
+import { useState, useEffect } from 'react';
+import { Navigate } from 'react-router-dom';
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
-// import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { queryClient } from './config/queryClient.js';
 import { useAuthStore } from './store/authStore.js';
 import ErrorBoundary from './components/common/ErrorBoundary.jsx';
-import AppLayout from './components/layout/AppLayout.jsx';
-import Navbar from './components/layout/Navbar.jsx';
-import Footer from './components/layout/Footer.jsx';
+import Sidebar from './components/layout/Sidebar.jsx';
+import TopBar from './components/layout/TopBar.jsx';
 import Player from './components/player/Player.jsx';
-import "./app.css"
+import { usePlayerStore, selectCurrentTrack } from './store/playerStore.js';
+import "./app.css";
+
 export const links = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -26,16 +28,33 @@ export const links = () => [
 export default function RootLayout() {
   const fetchCurrentUser = useAuthStore((state) => state.fetchCurrentUser);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const currentTrack = usePlayerStore(selectCurrentTrack);
 
-  // Initialize auth state on app start
+  // Uncomment this if you want to redirect unauthenticated users
+  // if (!isAuthenticated) {
+  //   return <Navigate to="/auth/login" replace />;
+  // }
+
   useEffect(() => {
-    // Move token declaration outside the if block
     const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
-
     if (token && !isAuthenticated) {
       fetchCurrentUser();
     }
   }, [fetchCurrentUser, isAuthenticated]);
+
+  // Handle responsive sidebar
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setSidebarOpen(false); // Close mobile sidebar on desktop
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -48,16 +67,50 @@ export default function RootLayout() {
         </head>
         <body className="min-h-screen bg-gray-900">
           <ErrorBoundary>
-            {/* <Navbar /> */}
-            <AppLayout>
-              <Outlet />
-            </AppLayout>
-            <Player />
-            {/* <Footer /> */}
+            {/* Mobile overlay */}
+            {sidebarOpen && (
+              <div 
+                className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+                onClick={() => setSidebarOpen(false)}
+              />
+            )}
+
+            <div className="flex flex-1 overflow-hidden">
+              {/* Sidebar */}
+              {isAuthenticated && (
+                <Sidebar 
+                  isOpen={sidebarOpen}
+                  isCollapsed={sidebarCollapsed}
+                  onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+                  onClose={() => setSidebarOpen(false)}
+                />
+              )}
+
+              {/* Main content area */}
+              <div className="flex-1 flex flex-col overflow-hidden">
+                {/* Top bar */}
+                {isAuthenticated && (
+                  <TopBar onMenuClick={() => setSidebarOpen(true)} />
+                )}
+
+                {/* Page content */}
+                <main className={`flex-1 overflow-auto ${currentTrack ? 'pb-24' : 'pb-4'} transition-all duration-300`}>
+                  <div className="container mx-auto px-4 py-6 max-w-7xl">
+                    <Outlet />
+                  </div>
+                </main>
+              </div>
+            </div>
+
+            {/* Bottom player */}
+            {currentTrack && (
+              <div className="fixed bottom-0 left-0 right-0 z-30">
+                <Player />
+              </div>
+            )}
           </ErrorBoundary>
           <ScrollRestoration />
           <Scripts />
-          {/* {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />} */}
         </body>
       </html>
     </QueryClientProvider>

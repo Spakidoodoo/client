@@ -38,7 +38,7 @@ const WelcomeHero = () => {
               Start Listening
             </Link>
             <Link
-              to="/login"
+              to="auth/login"
               className="flex items-center gap-2 px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-emerald-700 transition-colors"
             >
               <Users className="w-5 h-5" />

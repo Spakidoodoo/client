@@ -115,15 +115,3 @@ const HomePage = () => {
 };
 
 export default HomePage;
-
-
-
-// src/components/discovery/NewReleasesSection.jsx
-
-// src/components/discovery/RecommendedSection.jsx
-
-
-// src/components/discovery/WelcomeHero.jsx
-
-
-export { WelcomeHero };

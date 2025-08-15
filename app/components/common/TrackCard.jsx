@@ -9,17 +9,20 @@ import { formatTime, formatPlayCount } from '../../utils/formatTime.js';
 const TrackCard = ({ track, index, queue, className = "" }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
-  
+
   const { currentTrack, isPlaying, playTrack, pause, play } = usePlayerStore();
   const likeMutation = useLikeTrack();
-  
+
+  const { addToQueue } = usePlayerStore();
+  const [isInQueue, setIsInQueue] = useState(false);
+
   const isCurrentTrack = currentTrack?.id === track.id;
   const isCurrentlyPlaying = isCurrentTrack && isPlaying;
 
   const handlePlayClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    
+
     if (isCurrentTrack) {
       if (isPlaying) {
         pause();
@@ -76,9 +79,8 @@ const TrackCard = ({ track, index, queue, className = "" }) => {
         </div>
 
         {/* Play Button Overlay */}
-        <div className={`absolute inset-0 bg-black/20 flex items-center justify-center transition-opacity duration-200 ${
-          isHovered || isCurrentlyPlaying ? 'opacity-100' : 'opacity-0'
-        }`}>
+        <div className={`absolute inset-0 bg-black/20 flex items-center justify-center transition-opacity duration-200 ${isHovered || isCurrentlyPlaying ? 'opacity-100' : 'opacity-0'
+          }`}>
           <button
             onClick={handlePlayClick}
             className="w-12 h-12 bg-emerald-600 hover:bg-emerald-700 rounded-full flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform"
@@ -104,7 +106,7 @@ const TrackCard = ({ track, index, queue, className = "" }) => {
         <h3 className="font-semibold text-white truncate text-sm group-hover:text-emerald-400 transition-colors">
           {track.title}
         </h3>
-        
+
         <Link
           to={`/artist/${track.artist?.id}`}
           onClick={(e) => e.stopPropagation()}
@@ -123,18 +125,16 @@ const TrackCard = ({ track, index, queue, className = "" }) => {
       </div>
 
       {/* Action Buttons */}
-      <div className={`absolute top-2 right-2 flex items-center gap-1 transition-opacity duration-200 ${
-        isHovered ? 'opacity-100' : 'opacity-0'
-      }`}>
+      <div className={`absolute top-2 right-2 flex items-center gap-1 transition-opacity duration-200 ${isHovered ? 'opacity-100' : 'opacity-0'
+        }`}>
         {/* Like Button */}
         <button
           onClick={handleLikeClick}
           disabled={likeMutation.isPending}
-          className={`p-2 rounded-full transition-all ${
-            track.isLiked
+          className={`p-2 rounded-full transition-all ${track.isLiked
               ? 'text-red-500 hover:text-red-400'
               : 'text-gray-400 hover:text-white'
-          } ${likeMutation.isPending ? 'opacity-50' : 'hover:bg-gray-700'}`}
+            } ${likeMutation.isPending ? 'opacity-50' : 'hover:bg-gray-700'}`}
         >
           <Heart className={`w-4 h-4 ${track.isLiked ? 'fill-current' : ''}`} />
         </button>
